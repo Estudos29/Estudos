@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>StudyLab | Meu espaço de estudos</title>
+<style>
+:root{--bg:#0b1220;--panel:#121d30;--panel2:#18263c;--text:#edf3ff;--muted:#9aabc5;--line:#293952;--accent:#7c9cff;--accent2:#55d6be;--danger:#ff7185;--good:#55d6a0;--shadow:0 12px 35px #0003}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0,#1a2d4a 0,transparent 32%),var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.app{display:grid;grid-template-columns:245px 1fr;min-height:100vh}.sidebar{background:#0d1728;border-right:1px solid var(--line);padding:24px 16px;position:sticky;top:0;height:100vh}.brand{display:flex;gap:11px;align-items:center;padding:0 10px 26px}.logo{width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,var(--accent),#9b7cff);display:grid;place-items:center;font-size:21px}.brand strong{display:block;font-size:18px}.brand small{color:var(--muted)}.nav-label{font-size:11px;color:#7185a4;letter-spacing:1.5px;padding:14px 12px 7px}.nav button{display:flex;align-items:center;gap:12px;width:100%;border:0;background:transparent;color:var(--muted);padding:12px;border-radius:11px;text-align:left;margin:3px 0}.nav button.active,.nav button:hover{background:#1b2a42;color:white}.nav .ico{width:22px;text-align:center;font-size:17px}.side-note{position:absolute;bottom:20px;left:16px;right:16px;background:#14243a;border:1px solid var(--line);border-radius:14px;padding:14px;color:var(--muted);font-size:12px}.main{padding:28px clamp(16px,4vw,48px);max-width:1500px;width:100%;margin:auto}.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:27px}.eyebrow{color:var(--accent2);font-size:12px;text-transform:uppercase;letter-spacing:1.5px;font-weight:700}.topbar h1{font-size:clamp(24px,4vw,34px);margin:3px 0}.date{color:var(--muted);font-size:13px}.pill{border:1px solid var(--line);background:#17253a;border-radius:999px;padding:8px 12px;color:var(--muted);font-size:12px}.view{display:none}.view.active{display:block}.grid{display:grid;gap:16px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:20px}.card{background:linear-gradient(145deg,#15243a,#111c2e);border:1px solid var(--line);border-radius:17px;padding:19px;box-shadow:var(--shadow)}.stat-label{color:var(--muted);font-size:13px}.stat-value{font-size:29px;font-weight:750;margin:5px 0}.stat-foot{font-size:12px;color:var(--accent2)}.two{grid-template-columns:1.25fr .75fr}.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:24px 0 13px}.section-head h2{font-size:19px;margin:0}.section-head p{color:var(--muted);font-size:13px;margin:3px 0 0}.btn{border:0;background:var(--accent);color:#10182a;padding:10px 15px;border-radius:10px;font-weight:700}.btn:hover{filter:brightness(1.08)}.btn.secondary{background:#263954;color:var(--text);border:1px solid #3a506f}.btn.ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}.btn.danger{background:#542536;color:#ffdce2}.btn.small{padding:7px 10px;font-size:12px}.progress{height:8px;background:#26364d;border-radius:99px;overflow:hidden;margin:10px 0}.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:99px}.subject-list{display:grid;gap:12px}.subject{display:flex;gap:13px;align-items:center}.subject-icon{width:42px;height:42px;display:grid;place-items:center;background:#243752;border-radius:13px;font-size:20px}.subject-info{flex:1;min-width:0}.subject-info strong{display:block}.subject-info small{color:var(--muted)}.subject .progress{margin:5px 0 0}.quick-actions{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.quick-actions button{background:#1b2c45;border:1px solid var(--line);color:var(--text);padding:15px;border-radius:13px;text-align:left}.quick-actions button b{display:block;font-size:20px;margin-bottom:5px}.quick-actions button small{color:var(--muted)}.muted{color:var(--muted)}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}.field,select,textarea{background:#0e192a;border:1px solid #344761;color:var(--text);border-radius:10px;padding:10px 12px;width:100%;outline:none}.field:focus,select:focus,textarea:focus{border-color:var(--accent)}.toolbar .field{max-width:280px}.topic-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.topic-card h3{margin:0 0 5px}.topic-card p{color:var(--muted);font-size:13px;margin:0 0 13px}.tag{display:inline-block;background:#243650;color:#b9caff;border-radius:99px;padding:4px 9px;font-size:11px;margin:3px 4px 3px 0}.summary-list{display:grid;gap:13px}.summary h3{margin:0 0 7px}.summary p{margin:6px 0;color:#c2cee0}.summary ul{padding-left:20px;color:#c2cee0;margin:7px 0}.quiz-box{max-width:850px;margin:auto}.quiz-top{display:flex;justify-content:space-between;color:var(--muted);font-size:13px}.question{font-size:21px;font-weight:700;margin:24px 0}.answers{display:grid;gap:10px}.answer{background:#182840;border:1px solid #344761;border-radius:12px;padding:13px;text-align:left;color:var(--text)}.answer:hover{border-color:var(--accent)}.answer.selected{border-color:var(--accent);background:#253958}.answer.correct{border-color:var(--good);background:#12352f}.answer.wrong{border-color:var(--danger);background:#3a202b}.feedback{margin:15px 0;padding:13px;border-radius:11px;background:#1b2b42}.history-row{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.history-row:last-child{border:0}.score{font-weight:800;color:var(--good)}.empty{text-align:center;padding:35px;color:var(--muted)}.modal-back{position:fixed;inset:0;background:#030813c9;display:none;place-items:center;padding:16px;z-index:5}.modal-back.show{display:grid}.modal{background:#142238;border:1px solid var(--line);border-radius:18px;padding:22px;width:min(560px,100%);max-height:90vh;overflow:auto}.modal h2{margin:0 0 15px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.form-field{display:grid;gap:5px;margin-bottom:12px}.form-field label{font-size:13px;color:var(--muted)}.form-field.full{grid-column:1/-1}.modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:15px}.toast{position:fixed;bottom:20px;right:20px;background:#1b3d37;border:1px solid #3d806e;padding:12px 17px;border-radius:11px;display:none;z-index:10}.toast.show{display:block}.footer{text-align:center;color:#687b98;font-size:11px;margin:35px 0 10px}
+@media(max-width:850px){.app{grid-template-columns:1fr}.sidebar{height:auto;position:relative;padding:12px;border-right:0;border-bottom:1px solid var(--line)}.brand{padding:4px 8px 10px}.nav{display:flex;overflow-x:auto;gap:5px}.nav-label,.side-note{display:none}.nav button{white-space:nowrap;width:auto;padding:9px 12px}.main{padding:20px 15px}.stats{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}}
+@media(max-width:520px){.topic-grid{grid-template-columns:1fr}.topbar{align-items:flex-start}.topbar .pill{display:none}.form-grid{grid-template-columns:1fr}.form-field.full{grid-column:auto}.stat-value{font-size:24px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+ <div class="brand"><div class="logo">✦</div><div><strong>StudyLab</strong><small>Seu espaço de evolução</small></div></div>
+ <div class="nav-label">MENU PRINCIPAL</div>
+ <nav class="nav">
+  <button class="active" data-view="inicio"><span class="ico">⌂</span> Visão geral</button>
+  <button data-view="conteudos"><span class="ico">▤</span> Meus conteúdos</button>
+  <button data-view="resumos"><span class="ico">▧</span> Resumos</button>
+  <button data-view="exercicios"><span class="ico">◎</span> Exercícios</button>
+  <button data-view="historico"><span class="ico">◷</span> Histórico</button>
+ </nav>
+ <div class="side-note">💡 <b>Aprender é praticar.</b><br>Faça um pouco todos os dias e acompanhe sua evolução.</div>
+</aside>
+<main class="main">
+ <header class="topbar"><div><div class="eyebrow">Painel de aprendizagem</div><h1 id="greeting">Olá! Vamos estudar?</h1><div class="date" id="today"></div></div><span class="pill">✦ Seus estudos, no seu ritmo</span></header>
+
+ <section class="view active" id="view-inicio">
+  <div class="grid stats">
+   <div class="card"><div class="stat-label">Questões respondidas</div><div class="stat-value" id="stat-answered">0</div><div class="stat-foot">Continue praticando</div></div>
+   <div class="card"><div class="stat-label">Taxa de acertos</div><div class="stat-value" id="stat-rate">0%</div><div class="stat-foot">Precisão geral</div></div>
+   <div class="card"><div class="stat-label">Conteúdos cadastrados</div><div class="stat-value" id="stat-topics">0</div><div class="stat-foot">Sua biblioteca</div></div>
+   <div class="card"><div class="stat-label">Sequência de estudos</div><div class="stat-value" id="stat-days">0</div><div class="stat-foot">Dias com atividade registrada</div></div>
+  </div>
+  <div class="grid two">
+   <div class="card"><div class="section-head" style="margin-top:0"><div><h2>Seu progresso por matéria</h2><p>Desempenho nas questões respondidas</p></div></div><div id="dashboard-subjects" class="subject-list"></div></div>
+   <div class="card"><div class="section-head" style="margin-top:0"><div><h2>Atalhos de estudo</h2><p>Escolha por onde começar</p></div></div><div class="quick-actions">
+    <button onclick="startQuiz()"><b>🎲</b>Questão aleatória<small>Teste seus conhecimentos</small></button>
+    <button onclick="showView('resumos')"><b>📚</b>Ler resumos<small>Revisar conceitos-chave</small></button>
+    <button onclick="openTopicModal()"><b>＋</b>Novo conteúdo<small>Amplie sua biblioteca</small></button>
+    <button onclick="openQuestionModal()"><b>✎</b>Nova questão<small>Crie seu próprio exercício</small></button>
+   </div></div>
+  </div>
+  <div class="section-head"><div><h2>Atividade recente</h2><p>Seus últimos resultados</p></div><button class="btn ghost small" onclick="showView('historico')">Ver histórico</button></div>
+  <div class="card" id="recent-activity"></div>
+ </section>
+
+ <section class="view" id="view-conteudos">
+  <div class="section-head"><div><h2>Meus conteúdos</h2><p>Organize tudo o que está aprendendo</p></div><button class="btn" onclick="openTopicModal()">＋ Adicionar conteúdo</button></div>
+  <div class="toolbar"><input class="field" id="topic-search" placeholder="Buscar conteúdo..." oninput="renderTopics()"><select id="topic-filter" onchange="renderTopics()" style="max-width:220px"><option value="">Todas as matérias</option></select></div>
+  <div class="grid topic-grid" id="topic-list"></div>
+ </section>
+
+ <section class="view" id="view-resumos">
+  <div class="section-head"><div><h2>Biblioteca de resumos</h2><p>Revisões rápidas dos principais conceitos</p></div><button class="btn" onclick="openTopicModal()">＋ Novo resumo/conteúdo</button></div>
+  <div class="toolbar"><input class="field" id="summary-search" placeholder="Pesquisar nos resumos..." oninput="renderSummaries()"><select id="summary-filter" onchange="renderSummaries()" style="max-width:220px"><option value="">Todas as matérias</option></select></div>
+  <div id="summary-list" class="summary-list"></div>
+ </section>
+
+ <section class="view" id="view-exercicios">
+  <div class="section-head"><div><h2>Central de exercícios</h2><p>Pratique com questões aleatórias ou escolha uma matéria</p></div><button class="btn" onclick="openQuestionModal()">＋ Criar exercício</button></div>
+  <div class="card quiz-box" id="quiz-panel">
+   <div class="toolbar"><select id="quiz-category" style="max-width:260px"><option value="">Todas as matérias</option></select><button class="btn" onclick="startQuiz()">🎲 Sortear questão</button><button class="btn secondary" onclick="startQuiz(true)">↻ Outra questão</button></div>
+   <div id="quiz-content"><div class="empty">Clique em “Sortear questão” para começar sua prática.</div></div>
+  </div>
+  <div class="section-head"><div><h2>Como funciona</h2><p>Uma questão por vez, com correção e explicação imediata</p></div></div>
+  <div class="card muted">Escolha uma alternativa e confira o feedback. Cada resposta é registrada no histórico para você acompanhar sua evolução. Você também pode cadastrar suas próprias questões.</div>
+ </section>
+
+ <section class="view" id="view-historico">
+  <div class="section-head"><div><h2>Histórico de estudos</h2><p>Acompanhe suas respostas e seu desempenho</p></div><button class="btn ghost small" onclick="exportData()">⇩ Exportar dados</button></div>
+  <div class="grid stats">
+   <div class="card"><div class="stat-label">Total de tentativas</div><div class="stat-value" id="hist-total">0</div></div>
+   <div class="card"><div class="stat-label">Acertos</div><div class="stat-value" id="hist-correct">0</div></div>
+   <div class="card"><div class="stat-label">Erros</div><div class="stat-value" id="hist-wrong">0</div></div>
+   <div class="card"><div class="stat-label">Melhor matéria</div><div class="stat-value" style="font-size:18px" id="hist-best">—</div></div>
+  </div>
+  <div class="card"><div class="section-head" style="margin-top:0"><h2>Respostas registradas</h2><button class="btn danger small" onclick="clearHistory()">Limpar histórico</button></div><div id="history-list"></div></div>
+ </section>
+ <div class="footer">StudyLab • Seus dados ficam salvos neste navegador por meio do armazenamento local.</div>
+</main>
+</div>
+
+<div class="modal-back" id="topic-modal"><div class="modal">
+ <h2>Adicionar conteúdo</h2><form id="topic-form">
+  <div class="form-field"><label>Nome do conteúdo</label><input class="field" name="title" required placeholder="Ex.: Modelo OSI"></div>
+  <div class="form-grid">
+   <div class="form-field"><label>Matéria</label><select name="category" id="topic-category" required><option>Tecnologia</option><option>Redes de computadores</option><option>Programação</option><option>Arquitetura de computadores</option><option>Outro</option></select></div>
+   <div class="form-field"><label>Ícone</label><select name="icon"><option>📘</option><option>💻</option><option>🌐</option><option>🧠</option><option>⚙️</option><option>🔐</option><option>🧩</option></select></div>
+  </div>
+  <div class="form-field"><label>Resumo / anotações</label><textarea name="summary" rows="6" placeholder="Escreva uma explicação, conceitos importantes e exemplos..."></textarea></div>
+  <div class="modal-actions"><button type="button" class="btn ghost" onclick="closeModal('topic-modal')">Cancelar</button><button class="btn">Salvar conteúdo</button></div>
+ </form>
+</div></div>
+
+<div class="modal-back" id="question-modal"><div class="modal">
+ <h2>Criar exercício</h2><form id="question-form">
+  <div class="form-field"><label>Matéria</label><select name="category" id="question-category"><option>Tecnologia</option><option>Redes de computadores</option><option>Programação</option><option>Arquitetura de computadores</option><option>Outro</option></select></div>
+  <div class="form-field"><label>Pergunta</label><textarea class="field" name="question" rows="3" required placeholder="Digite o enunciado..."></textarea></div>
+  <div class="form-grid">
+   <div class="form-field"><label>Alternativa A</label><input class="field" name="a" required></div><div class="form-field"><label>Alternativa B</label><input class="field" name="b" required></div>
+   <div class="form-field"><label>Alternativa C</label><input class="field" name="c" required></div><div class="form-field"><label>Alternativa D</label><input class="field" name="d" required></div>
+  </div>
+  <div class="form-grid"><div class="form-field"><label>Resposta correta</label><select name="correct"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select></div><div class="form-field"><label>Explicação</label><input class="field" name="explanation" placeholder="Por que essa é a correta?"></div></div>
+  <div class="modal-actions"><button type="button" class="btn ghost" onclick="closeModal('question-modal')">Cancelar</button><button class="btn">Salvar exercício</button></div>
+ </form>
+</div></div>
+<div class="toast" id="toast"></div>
+<script>
+const defaultTopics=[
+{id:'t1',title:'Fundamentos da tecnologia',category:'Tecnologia',icon:'💻',summary:'Tecnologia é o uso de conhecimentos, técnicas e ferramentas para resolver problemas e atender necessidades. Na computação, envolve hardware, software, dados e pessoas.\n\nHardware: parte física do computador, como teclado, memória e processador.\nSoftware: programas e sistemas que orientam o hardware.\n\nUm sistema computacional recebe dados (entrada), processa informações e apresenta resultados (saída). O armazenamento permite guardar dados para uso posterior.'},
+{id:'t2',title:'Redes de computadores',category:'Redes de computadores',icon:'🌐',summary:'Uma rede conecta dispositivos para compartilhar dados e recursos.\n\nLAN: rede local, como a de uma casa ou laboratório.\nWAN: rede de longa distância, conectando regiões geográficas diferentes.\nIP: endereço lógico que identifica uma interface na rede.\nRoteador: encaminha pacotes entre redes.\nSwitch: conecta dispositivos dentro de uma rede local.\n\nModelo OSI: Física, Enlace, Rede, Transporte, Sessão, Apresentação e Aplicação. TCP oferece entrega confiável; UDP prioriza simplicidade e baixa latência.'},
+{id:'t3',title:'Lógica de programação e algoritmos',category:'Programação',icon:'🧩',summary:'Algoritmo é uma sequência finita e ordenada de passos para resolver um problema.\n\nVariáveis armazenam valores. Tipos comuns: inteiro, real, caractere e lógico.\nEntrada recebe dados; processamento executa operações; saída apresenta resultados.\n\nEstruturas fundamentais: sequência (passos em ordem), seleção (se/senão) e repetição (enquanto, para, repita).\n\nPseudocódigo descreve a lógica sem depender de uma linguagem específica. No VisuAlg, comandos como leia, escreva, se e enquanto são usados para representar algoritmos.'},
+{id:'t4',title:'Arquitetura de computadores',category:'Arquitetura de computadores',icon:'⚙️',summary:'A arquitetura de computadores estuda a organização e o funcionamento dos componentes de um sistema.\n\nCPU: executa instruções; inclui unidade de controle, ULA e registradores.\nULA: realiza operações aritméticas e lógicas.\nMemória RAM: volátil, guarda dados e instruções em uso.\nROM/firmware: armazena instruções persistentes de inicialização.\n\nHierarquia de memória (mais rápida para mais lenta, em geral): registradores, cache, RAM, SSD/HD. Memórias mais rápidas costumam ter menor capacidade e maior custo por bit.'},
+{id:'t5',title:'Sistemas numéricos e representação de dados',category:'Arquitetura de computadores',icon:'🔢',summary:'Computadores representam dados em bits (0 e 1). Um bit é a menor unidade de informação; um byte possui 8 bits.\n\nBinário usa base 2; decimal usa base 10; hexadecimal usa base 16 (0–9 e A–F).\n\nPara converter binário em decimal, some os pesos das posições que possuem 1. Exemplo: 1010₂ = 8 + 2 = 10₁₀.\n\nA capacidade de representar números depende da quantidade de bits e da convenção utilizada (com ou sem sinal).'}
+];
+const defaultQuestions=[
+{category:'Tecnologia',question:'Qual alternativa descreve corretamente o hardware?',answers:['Conjunto de programas instalados','Parte física do computador','Conjunto de páginas da internet','Linguagem de programação'],correct:1,explanation:'Hardware corresponde aos componentes físicos, como processador, memória, teclado e monitor.'},
+{category:'Redes de computadores',question:'Qual equipamento encaminha pacotes entre redes diferentes?',answers:['Switch','Teclado','Roteador','Monitor'],correct:2,explanation:'O roteador interliga redes e encaminha pacotes com base nos endereços IP.'},
+{category:'Redes de computadores',question:'Qual camada do modelo OSI está associada ao endereçamento lógico e roteamento?',answers:['Física','Rede','Apresentação','Sessão'],correct:1,explanation:'A camada de Rede (camada 3) trata do endereçamento lógico e do roteamento.'},
+{category:'Redes de computadores',question:'Qual é uma característica do protocolo TCP?',answers:['Não estabelece mecanismos de confiabilidade','É sempre mais rápido que UDP','Oferece entrega confiável e ordenada','Funciona apenas em redes locais'],correct:2,explanation:'TCP utiliza mecanismos como confirmação e retransmissão para oferecer comunicação confiável e ordenada.'},
+{category:'Programação',question:'O que é um algoritmo?',answers:['Uma peça física do computador','Uma sequência finita de passos para resolver um problema','Um tipo de memória','Um cabo de rede'],correct:1,explanation:'Algoritmo é um conjunto ordenado e finito de instruções para atingir um objetivo.'},
+{category:'Programação',question:'Qual estrutura é usada para tomar decisões em um algoritmo?',answers:['Se / senão','Leia apenas','Escreva apenas','Comentário'],correct:0,explanation:'A estrutura condicional se/senão seleciona caminhos diferentes conforme uma condição.'},
+{category:'Programação',question:'Em pseudocódigo, para que serve uma variável?',answers:['Exibir imagens','Armazenar um valor que pode ser utilizado pelo algoritmo','Conectar computadores','Aumentar a memória RAM'],correct:1,explanation:'Variáveis são espaços identificados usados para armazenar dados durante a execução.'},
+{category:'Arquitetura de computadores',question:'Qual componente realiza operações aritméticas e lógicas na CPU?',answers:['ULA','SSD','Fonte','Placa de rede'],correct:0,explanation:'A Unidade Lógica e Aritmética (ULA) executa operações matemáticas e lógicas.'},
+{category:'Arquitetura de computadores',question:'Qual é a ordem típica da hierarquia, da mais rápida para a mais lenta?',answers:['RAM, cache, registradores, SSD','SSD, RAM, cache, registradores','Registradores, cache, RAM, armazenamento','Cache, SSD, registradores, RAM'],correct:2,explanation:'Em geral: registradores → cache → RAM → SSD/HD. A velocidade diminui e a capacidade tende a aumentar.'},
+{category:'Arquitetura de computadores',question:'A memória RAM é normalmente classificada como:',answers:['Volátil','Permanente e não volátil','Um dispositivo de saída','Um protocolo de rede'],correct:0,explanation:'A RAM é volátil: perde seu conteúdo quando a alimentação elétrica é desligada.'},
+{category:'Arquitetura de computadores',question:'Quantos bits existem em um byte?',answers:['2','4','8','16'],correct:2,explanation:'Um byte é formado por 8 bits.'},
+{category:'Tecnologia',question:'Qual sequência representa o ciclo básico de processamento?',answers:['Saída, entrada, desligamento','Entrada, processamento, saída','Armazenamento, impressão, entrada','Rede, tela, teclado'],correct:1,explanation:'O modelo básico é entrada de dados, processamento e saída de resultados.'}
+];
+let topics=load('studylab_topics',defaultTopics), questions=load('studylab_questions',defaultQuestions), history=load('studylab_history',[]);
+let currentQuestion=null,answered=false;
+function load(key,fallback){try{const v=JSON.parse(localStorage.getItem(key));return Array.isArray(v)?v:fallback}catch(e){return fallback}}
+function save(){localStorage.setItem('studylab_topics',JSON.stringify(topics));localStorage.setItem('studylab_questions',JSON.stringify(questions));localStorage.setItem('studylab_history',JSON.stringify(history))}
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function showView(name){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));$('view-'+name).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===name));if(name==='historico')renderHistory();if(name==='conteudos')renderTopics();if(name==='resumos')renderSummaries();if(name==='inicio')renderDashboard();if(name==='exercicios')populateQuizCategories()}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
+function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2400)}
+function openTopicModal(){$('topic-modal').classList.add('show')}
+function openQuestionModal(){$('question-modal').classList.add('show')}
+function closeModal(id){$(id).classList.remove('show')}
+function categories(){return [...new Set([...topics.map(t=>t.category),...questions.map(q=>q.category)])]}
+function fillSelect(id,includeAll=true){const el=$(id),old=el.value;el.innerHTML=(includeAll?'<option value="">Todas as matérias</option>':'')+categories().map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('');el.value=old}
+function renderDashboard(){
+ const total=history.length,correct=history.filter(h=>h.correct).length,rate=total?Math.round(correct/total*100):0;
+ $('stat-answered').textContent=total;$('stat-rate').textContent=rate+'%';$('stat-topics').textContent=topics.length;
+ $('stat-days').textContent=new Set(history.map(h=>h.date)).size;
+ $('dashboard-subjects').innerHTML=categories().map(c=>{const arr=history.filter(h=>h.category===c),n=arr.length,r=n?Math.round(arr.filter(h=>h.correct).length/n*100):0;return `<div class="subject"><div class="subject-icon">${({Tecnologia:'💻','Redes de computadores':'🌐',Programação:'🧩','Arquitetura de computadores':'⚙️'}[c]||'📘')}</div><div class="subject-info"><strong>${esc(c)}</strong><small>${n} questões • ${r}% de acerto</small><div class="progress"><span style="width:${r}%"></span></div></div></div>`}).join('');
+ const recent=history.slice(-4).reverse();$('recent-activity').innerHTML=recent.length?recent.map(h=>`<div class="history-row"><div><b>${esc(h.category)}</b><div class="muted">${esc(h.question.slice(0,75))}${h.question.length>75?'…':''}</div></div><span class="${h.correct?'score':'muted'}">${h.correct?'Acerto':'Revisar'}</span></div>`).join(''):'<div class="empty">Ainda não há atividades. Faça sua primeira questão aleatória!</div>';
+}
+function renderTopics(){fillSelect('topic-filter');const term=$('topic-search').value.toLowerCase(),cat=$('topic-filter').value;const list=topics.filter(t=>(!cat||t.category===cat)&&(t.title+' '+t.summary).toLowerCase().includes(term));$('topic-list').innerHTML=list.length?list.map(t=>`<article class="card topic-card"><div class="subject"><div class="subject-icon">${esc(t.icon||'📘')}</div><div><h3>${esc(t.title)}</h3><span class="tag">${esc(t.category)}</span></div></div><p>${esc(t.summary.slice(0,180))}${t.summary.length>180?'…':''}</p><button class="btn secondary small" onclick="readTopic('${t.id}')">Abrir resumo</button> <button class="btn ghost small" onclick="deleteTopic('${t.id}')">Excluir</button></article>`).join(''):'<div class="empty">Nenhum conteúdo encontrado. Adicione seu primeiro assunto!</div>'}
+function renderSummaries(){fillSelect('summary-filter');const term=$('summary-search').value.toLowerCase(),cat=$('summary-filter').value;const list=topics.filter(t=>(!cat||t.category===cat)&&(t.title+' '+t.summary).toLowerCase().includes(term));$('summary-list').innerHTML=list.length?list.map(t=>`<article class="card summary"><div class="subject"><div class="subject-icon">${esc(t.icon||'📘')}</div><div><h3>${esc(t.title)}</h3><span class="tag">${esc(t.category)}</span></div></div>${t.summary.split('\n').filter(Boolean).map(p=>`<p>${esc(p)}</p>`).join('')}</article>`).join(''):'<div class="empty">Nenhum resumo encontrado.</div>'}
+function readTopic(id){const t=topics.find(x=>x.id===id);if(t){$('summary-search').value=t.title;showView('resumos');renderSummaries()}}
+function deleteTopic(id){if(confirm('Excluir este conteúdo?')){topics=topics.filter(t=>t.id!==id);save();renderTopics();renderDashboard();toast('Conteúdo excluído.')}}
+$('topic-form').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target);topics.push({id:'t'+Date.now(),title:f.get('title'),category:f.get('category'),icon:f.get('icon'),summary:f.get('summary')||'Resumo ainda não preenchido.'});save();e.target.reset();closeModal('topic-modal');renderTopics();renderDashboard();toast('Conteúdo adicionado!')});
+$('question-form').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target);questions.push({category:f.get('category'),question:f.get('question'),answers:[f.get('a'),f.get('b'),f.get('c'),f.get('d')],correct:Number(f.get('correct')),explanation:f.get('explanation')||'Revise o conceito e tente novamente.'});save();e.target.reset();closeModal('question-modal');populateQuizCategories();toast('Exercício adicionado!')});
+function populateQuizCategories(){fillSelect('quiz-category')}
+function startQuiz(another=false){const cat=$('quiz-category').value;let pool=questions.filter(q=>!cat||q.category===cat);if(!pool.length){$('quiz-content').innerHTML='<div class="empty">Não há questões nessa matéria. Cadastre um exercício ou escolha outra matéria.</div>';return}
+ if(another&&currentQuestion&&pool.length>1)pool=pool.filter(q=>q!==currentQuestion);
+ currentQuestion=pool[Math.floor(Math.random()*pool.length)];answered=false;
+ $('quiz-content').innerHTML=`<div class="quiz-top"><span>${esc(currentQuestion.category)}</span><span>${questions.length} questões disponíveis</span></div><div class="question">${esc(currentQuestion.question)}</div><div class="answers">${currentQuestion.answers.map((a,i)=>`<button class="answer" onclick="answerQuestion(${i})"><b>${'ABCD'[i]}.</b> ${esc(a)}</button>`).join('')}</div><div id="answer-feedback"></div>`;
+}
+function answerQuestion(index){if(answered)return;answered=true;const correct=index===currentQuestion.correct;document.querySelectorAll('.answer').forEach((b,i)=>{if(i===currentQuestion.correct)b.classList.add('correct');else if(i===index)b.classList.add('wrong');b.disabled=true});
+ const explanation=currentQuestion.explanation||'Confira o conceito no resumo da matéria.';$('answer-feedback').innerHTML=`<div class="feedback"><b style="color:${correct?'var(--good)':'var(--danger)'}">${correct?'Muito bem! Resposta correta.':'Quase! Vamos revisar.'}</b><p>${esc(explanation)}</p><button class="btn small" onclick="startQuiz(true)">Próxima questão →</button></div>`;
+ history.push({date:new Date().toLocaleDateString('pt-BR'),category:currentQuestion.category,question:currentQuestion.question,correct,chosen:currentQuestion.answers[index],right:currentQuestion.answers[currentQuestion.correct]});save();renderDashboard();
+}
+function renderHistory(){const correct=history.filter(h=>h.correct).length; $('hist-total').textContent=history.length;$('hist-correct').textContent=correct;$('hist-wrong').textContent=history.length-correct;
+ const by=categories().map(c=>({c,n:history.filter(h=>h.category===c).length,ok:history.filter(h=>h.category===c&&h.correct).length})).filter(x=>x.n).sort((a,b)=>b.ok/b.n-a.ok/a.n);$('hist-best').textContent=by.length?by[0].c:'—';
+ $('history-list').innerHTML=history.length?history.slice().reverse().map(h=>`<div class="history-row"><div><b>${esc(h.category)} • ${esc(h.date)}</b><div class="muted">${esc(h.question)}</div><small class="muted">Sua resposta: ${esc(h.chosen||'—')} ${h.correct?'':'• Correta: '+esc(h.right||'—')}</small></div><span class="${h.correct?'score':''}">${h.correct?'✓ Acerto':'✕ Erro'}</span></div>`).join(''):'<div class="empty">Seu histórico aparecerá aqui depois das primeiras respostas.</div>'}
+function clearHistory(){if(confirm('Tem certeza que deseja apagar todo o histórico?')){history=[];save();renderHistory();renderDashboard();toast('Histórico limpo.')}}
+function exportData(){const data={topics,questions,history};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='studylab-backup.json';a.click();URL.revokeObjectURL(a.href);toast('Backup exportado!')}
+const now=new Date();$('today').textContent=now.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});$('greeting').textContent=now.getHours()<12?'Bom dia! Vamos estudar?':now.getHours()<18?'Boa tarde! Vamos estudar?':'Boa noite! Vamos estudar?';
+populateQuizCategories();renderDashboard();
+</script>
+</body>
+</html>
